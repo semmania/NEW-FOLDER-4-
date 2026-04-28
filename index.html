@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Agri Expert</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- ERROR BANNER FOR DEBUGGING -->
+<div id="errorBanner" style="position:fixed; top:0; left:0; width:100%; background:red; color:white; z-index:99999; display:none; padding:10px;"></div>
+<script>
+  window.onerror = function(msg, url, line, col, error) {
+    var banner = document.getElementById('errorBanner');
+    banner.style.display = 'block';
+    banner.innerHTML += '<br>' + msg + ' at line ' + line;
+  };
+</script>
+
+<!-- LOGIN -->
+<div id="login" class="page login-overlay">
+  <div class="card">
+    <h2>Agri Expert Login</h2>
+    <input type="email" id="email" placeholder="Email" style="width:90%; padding:10px; margin:10px 0; border-radius:8px; border:1px solid #ccc;">
+    <input type="password" id="password" placeholder="Password" style="width:90%; padding:10px; margin:10px 0; border-radius:8px; border:1px solid #ccc;">
+    <button id="loginBtn">Login</button>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="mainApp" class="hidden">
+  
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-icon active" data-page="intro" title="Home">🏠</div>
+    <div class="sidebar-icon" data-page="dailytip" title="Daily Tip">💡</div>
+    <div class="sidebar-icon" data-page="weather" title="Weather">🌤️</div>
+    <div class="sidebar-icon" data-page="reminders" title="Reminders">💧</div>
+    <div class="sidebar-icon" data-page="garden" title="Virtual Garden">🌱</div>
+    <div class="sidebar-icon" data-page="calendar" title="Seasonal Calendar">📅</div>
+    <div class="sidebar-icon" data-page="calculator" title="Fertilizer Calculator">🧮</div>
+    <div class="sidebar-icon" data-page="encyclopedia" title="Encyclopedia">📚</div>
+    <div class="sidebar-icon" data-page="favorites" title="Favorites">❤️</div>
+    <div class="sidebar-icon" data-page="notes" title="Notes">📝</div>
+    <div class="sidebar-icon" data-page="profile" title="Profile">👤</div>
+    <div class="sidebar-icon" id="sidebarSettingsBtn" title="Settings">⚙️</div>
+  </div>
+
+  <div class="content-area">
+    <div id="floatingContainer"></div>
+
+    <div class="header">
+      🌾 Agri Expert
+    </div>
+
+    <div id="settingsPanel" class="settings hidden">
+      <h4>Settings</h4>
+      <div><label><input type="checkbox" id="darkToggle"> Dark Mode</label></div>
+      <div style="margin:10px 0;">
+        Language:
+        <select id="langSelect">
+          <option value="en">EN</option>
+          <option value="ar">AR</option>
+        </select>
+      </div>
+      <div><label><input type="checkbox" id="soundToggle" checked> Sound</label></div>
+      <div><label><input type="checkbox" id="tipsToggle" checked> Tips</label></div>
+      <hr>
+      <button id="logoutBtn" style="background:#e63946;color:#fff;width:100%;">Logout</button>
+    </div>
+
+    <div id="intro" class="page">
+      <div class="intro-card">
+        <h1>🌱 Agri Expert</h1>
+        <p id="introText">Detect plant diseases easily!</p>
+        <button id="continueBtn">Continue</button>
+      </div>
+    </div>
+
+    <div id="welcome" class="page hidden">
+      <button class="back" onclick="goBack('intro')">⬅ Back</button>
+      
+      <div class="card" style="margin-bottom: 20px;">
+        <h2 id="welcomeTitle">Welcome 👋</h2>
+        <p id="desc">
+          Upload a plant leaf image and we will help you detect diseases and suggest treatments easily.
+        </p>
+        <button id="start">Start Diagnosis</button>
+      </div>
+    </div>
+
+    <div id="diagnosis" class="page hidden">
+      <button class="back" onclick="goBack('welcome')">⬅ Back</button>
+      <div class="card">
+        <h2 id="uploadTitle">Upload Image</h2>
+        <input type="file" id="imgInput" accept="image/*" style="margin-bottom:10px;">
+        <img id="preview">
+        <button id="check">Diagnose</button>
+      </div>
+      <div id="result"></div>
+    </div>
+
+    <!-- NEW WIDGET PAGES -->
+    <div id="dailytip" class="page hidden">
+      <h2>💡 Tip of the Day</h2>
+      <div id="dailyTipCard" class="daily-tip-card" style="width: 90%; max-width: 400px; margin-top:20px;">
+        <p id="dailyTipText" style="font-size: 16px; margin: 0; line-height: 1.5;"></p>
+      </div>
+    </div>
+
+    <div id="weather" class="page hidden">
+      <h2>🌤️ Weather</h2>
+      <div class="card" style="width: 90%; max-width: 400px; margin-top:20px;">
+        <div id="weatherInfo">Loading...</div>
+      </div>
+    </div>
+
+    <div id="reminders" class="page hidden">
+      <h2>💧 Watering Reminders</h2>
+      <div class="card" style="width: 90%; max-width: 400px; margin-top:20px;">
+        <div id="remindersList" style="margin-bottom: 10px;"></div>
+        <div style="display:flex; gap:5px;">
+          <input type="text" id="remName" placeholder="Plant" style="flex:1; padding:5px; border-radius:5px; border:1px solid #ccc;">
+          <input type="number" id="remDays" placeholder="Days" style="width:50px; padding:5px; border-radius:5px; border:1px solid #ccc;">
+          <button id="addRemBtn" style="padding: 6px 10px; margin:0;">Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- NEW PAGES -->
+    <div id="garden" class="page hidden">
+      <h2>🌱 Virtual Garden</h2>
+      <div class="card" style="margin-bottom:20px;">
+        <h3>Plant a new seed</h3>
+        <input type="text" id="vgName" placeholder="Plant name" style="width:90%; padding:10px; margin-top:10px; border-radius:8px; border:1px solid #ccc;">
+        <button id="addVgBtn">Plant</button>
+        <button id="cheatVgBtn" style="background:#888; color:#fff; font-size:10px;">Fast Forward (+3 Days)</button>
+      </div>
+      <div id="vgList" class="grid-list"></div>
+    </div>
+
+    <div id="calendar" class="page hidden">
+      <h2>📅 Seasonal Calendar</h2>
+      <div class="card" style="margin-bottom:20px; width:90%; max-width:400px;">
+        <h3 id="currentMonthName" style="color:#2a9d8f;"></h3>
+        <p>Best crops to plant right now:</p>
+      </div>
+      <div id="calendarList" class="grid-list"></div>
+    </div>
+
+    <div id="calculator" class="page hidden">
+      <h2>🧮 Fertilizer Calculator</h2>
+      <div class="card" style="width:90%; max-width:400px; text-align:left;">
+        <label>Area Size (m²):</label>
+        <input type="number" id="calcArea" placeholder="e.g. 10" style="width:100%; padding:8px; margin-bottom:15px; border-radius:5px; border:1px solid #ccc;">
+        
+        <label>Crop Type:</label>
+        <select id="calcCrop" style="width:100%; padding:8px; margin-bottom:15px; border-radius:5px; border:1px solid #ccc;">
+          <option value="1.5">Vegetables (High feed)</option>
+          <option value="0.8">Herbs (Low feed)</option>
+          <option value="1.2">Fruits (Medium feed)</option>
+        </select>
+        
+        <button id="calcBtn" style="width:100%;">Calculate</button>
+        
+        <div id="calcResult" style="margin-top:15px; font-weight:bold; color:#2a9d8f; text-align:center;"></div>
+      </div>
+    </div>
+
+    <div id="encyclopedia" class="page hidden">
+      <h2>📚 Plant Encyclopedia</h2>
+      <div id="encycList" class="grid-list"></div>
+    </div>
+
+    <div id="favorites" class="page hidden">
+      <h2>❤️ My Favorites</h2>
+      <div class="card" style="margin-bottom:20px;">
+        <h3>Add Favorite Plant</h3>
+        <input type="text" id="favName" placeholder="Plant name (e.g. Lavender)" style="width:90%; padding:10px; margin-top:10px; border-radius:8px; border:1px solid #ccc;">
+        <input type="text" id="favImgUrl" placeholder="Image URL (optional)" style="width:90%; padding:10px; margin-top:10px; border-radius:8px; border:1px solid #ccc;">
+        <button id="addFavBtn">Add</button>
+      </div>
+      <div id="favList" class="grid-list"></div>
+    </div>
+
+    <div id="notes" class="page hidden">
+      <h2>📝 Keep Notes</h2>
+      <div class="card" style="margin-bottom:20px;">
+        <h3>New Note</h3>
+        <textarea id="noteText" placeholder="E.g. Treatment applied..." rows="4" style="width:90%; padding:10px; margin-top:10px; border-radius:8px; border:1px solid #ccc;"></textarea>
+        <button id="addNoteBtn">Save Note</button>
+      </div>
+      <div id="notesList" class="notes-container"></div>
+    </div>
+
+    <div id="profile" class="page hidden">
+      <div class="card">
+        <h2>👤 Profile</h2>
+        <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+      </div>
+    </div>
+
+    <div class="dots">
+      <span class="dot active" data-page="intro"></span>
+      <span class="dot" data-page="welcome"></span>
+      <span class="dot" data-page="dailytip"></span>
+      <span class="dot" data-page="weather"></span>
+      <span class="dot" data-page="reminders"></span>
+      <span class="dot" data-page="garden"></span>
+      <span class="dot" data-page="calendar"></span>
+      <span class="dot" data-page="calculator"></span>
+      <span class="dot" data-page="encyclopedia"></span>
+      <span class="dot" data-page="diagnosis"></span>
+      <span class="dot" data-page="favorites"></span>
+      <span class="dot" data-page="notes"></span>
+      <span class="dot" data-page="profile"></span>
+    </div>
+  </div> <!-- End Content Area -->
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

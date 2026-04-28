@@ -1,0 +1,355 @@
+/* ORIGINAL CSS */
+body, html {
+  margin:0;
+  font-family:Arial;
+  background:#d6f5e3;
+  overflow-x:hidden;
+  min-height: 100vh;
+}
+
+/* HEADER */
+.header{
+  background:#2a9d8f;
+  color:#fff;
+  padding:15px;
+  text-align:center;
+  position:relative;
+}
+
+.header-buttons{
+  position:absolute;
+  right:10px;
+  top:10px;
+}
+
+/* PAGES */
+.page{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  margin-top:50px;
+  padding-bottom:80px; /* clear dots space */
+}
+
+.hidden{display:none !important;}
+
+/* CARD + GLOW */
+.card{
+  background:#fff;
+  padding:20px;
+  width:320px;
+  border-radius:15px;
+  text-align:center;
+  box-shadow:0 8px 20px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+}
+
+.card:hover{
+  transform: translateY(-5px);
+  box-shadow:
+    0 0 25px rgba(42,157,143,0.6),
+    0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* INTRO */
+.intro-card h1{
+  font-size:3.5em;
+  text-align:center;
+  margin-top:100px;
+}
+
+/* BUTTON + GLOW */
+button{
+  background:#ffd60a;
+  border:none;
+  padding:10px;
+  margin-top:10px;
+  border-radius:8px;
+  cursor:pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover{
+  transform: scale(1.08);
+  box-shadow:
+    0 0 20px rgba(255,214,10,0.9),
+    0 0 40px rgba(255,214,10,0.4);
+}
+
+/* BACK */
+.back{
+  position:absolute;
+  left:10px;
+  top:60px;
+  background:#333;
+  color:#fff;
+  padding:6px 10px;
+  font-size:12px;
+  border-radius:6px;
+}
+
+/* IMAGE */
+#preview{
+  width:100%;
+  margin-top:10px;
+  display:none;
+  border-radius:10px;
+}
+
+/* SETTINGS */
+.settings{
+  position:fixed;
+  top:60px;
+  right:0;
+  width:200px;
+  background:#fff;
+  padding:15px;
+  box-shadow:-3px 0 15px rgba(0,0,0,0.3);
+  border-radius:10px 0 0 10px;
+  z-index:999;
+}
+
+/* DARK MODE */
+html.dark, body.dark, .dark {
+  background:#1e2a28 !important;
+  color:#fff;
+}
+
+.dark .card{
+  background:#2d3e3a;
+  color:#fff;
+}
+
+.dark .card:hover{
+  box-shadow:
+    0 0 25px rgba(0,255,200,0.6),
+    0 10px 25px rgba(0,0,0,0.5);
+}
+
+.dark button:hover{
+  box-shadow:
+    0 0 20px rgba(255,255,120,0.9),
+    0 0 40px rgba(255,255,120,0.5);
+}
+
+.dark input, .dark textarea, .dark select {
+  background:#1e2a28;
+  color:#fff;
+  border-color:#555 !important;
+}
+
+.dark .settings {
+  background: #2d3e3a;
+  color: #fff;
+}
+
+/* FLOATING */
+.floating{
+  position:fixed;
+  top:-50px;
+  font-size:20px;
+  opacity:0.7;
+  animation: fall linear forwards;
+  pointer-events:none;
+}
+
+@keyframes fall{
+  0%{transform:translateY(-50px) rotate(0deg); opacity:0;}
+  10%{opacity:0.8;}
+  100%{transform:translateY(110vh) rotate(360deg); opacity:0;}
+}
+
+/* DOTS */
+.dots{
+  position:fixed;
+  bottom:20px;
+  width:100%;
+  text-align:center;
+  z-index:9999;
+}
+
+.dot{
+  width:10px;
+  height:10px;
+  background:#ccc;
+  display:inline-block;
+  margin:5px;
+  border-radius:50%;
+  transition:0.3s;
+}
+
+.dot.active{
+  background:#2a9d8f;
+  transform:scale(1.3);
+}
+
+.dark .dot{
+  background:#555;
+}
+
+.dark .dot.active{
+  background:#00ffc8;
+}
+
+/* === NEW STYLES INTEGRATION === */
+#mainApp {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+.login-overlay {
+  position: fixed;
+  inset: 0;
+  background: #d6f5e3;
+  z-index: 99999;
+}
+.dark .login-overlay {
+  background: #1e2a28;
+}
+.sidebar {
+  width: 60px;
+  background: #2a9d8f;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  position: fixed;
+  height: 100vh;
+  z-index: 1000;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+  overflow-y: auto;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.sidebar::-webkit-scrollbar {
+  display: none;
+}
+.dark .sidebar {
+  background: #121a19;
+}
+.sidebar-icon {
+  font-size: 24px;
+  margin: 12px 0;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+.sidebar-icon:hover, .sidebar-icon.active {
+  opacity: 1;
+  transform: scale(1.2);
+}
+.content-area {
+  margin-left: 60px;
+  flex-grow: 1;
+  position: relative;
+}
+
+.daily-tip-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  color: #2a9d8f;
+  box-shadow: 0 10px 30px rgba(42, 157, 143, 0.15);
+  text-align: left;
+  border-radius: 20px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+.daily-tip-card::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 100px;
+  height: 100px;
+  background: #ffd60a;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.6;
+  pointer-events: none;
+}
+.daily-tip-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(42, 157, 143, 0.25);
+}
+.dark .daily-tip-card {
+  background: rgba(45, 62, 58, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #00ffc8;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* NEW PAGES STYLES */
+.grid-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 15px;
+  width: 90%;
+  max-width: 400px;
+}
+.fav-item {
+  background: #fff;
+  padding: 10px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.dark .fav-item { background: #2d3e3a; color: #fff; }
+.fav-item img {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 5px;
+}
+.fav-item button { width: 100%; background: #e63946; color: #fff; }
+
+.notes-container {
+  width: 90%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.note-item {
+  background: #fff;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  text-align: left;
+}
+.dark .note-item { background: #2d3e3a; color: #fff; }
+.note-date { font-size: 12px; color: #888; margin-bottom: 5px; }
+.note-item button { background: #e63946; color: #fff; padding: 5px 10px; font-size: 12px; margin-top: 10px; }
+
+/* ENCYC, WEATHER, REMINDERS */
+#weatherInfo {
+  font-size: 1.1em;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+.rem-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f0f0f0;
+  padding: 8px 12px;
+  margin-bottom: 5px;
+  border-radius: 8px;
+}
+.dark .rem-item {
+  background: #3a4f4b;
+}
+.rem-item button {
+  margin: 0;
+  padding: 4px 8px;
+  background: #2a9d8f;
+  color: white;
+}
